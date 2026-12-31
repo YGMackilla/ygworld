@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>09 · YG WORLD</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Page 09 is blank. Draw a shape, hear the note only it can make, then walk in.">
+<meta property="og:title" content="09 · YG WORLD">
+<meta property="og:description" content="Page 09 is blank. Draw a shape, hear the note only it can make, then walk in.">
+<meta property="og:url" content="https://ygmackilla.github.io/ygworld/09/">
+<meta property="og:image" content="https://ygmackilla.github.io/ygworld/09/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A printed page numbered 09 on a cutting mat. A house, a sun, a cat, a cloud and a tree drawn in pen stand up from the paper as black steel plates, each with its own pattern in sand.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ygmackilla.github.io/ygworld/09/cover.jpg">
+<meta name="theme-color" content="#E9E6DC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23E9E6DC'/%3E%3Cpath d='M3 3h10v10H3z' fill='%230B0D0E'/%3E%3Cpath d='M3 8h10' stroke='%23E9E6DC'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Archivo Expanded";src:url(../fonts/Archivo-ExpandedBlack.ttf) format("truetype");font-weight:900;font-display:swap}
+@font-face{font-family:"Martian Mono";src:url(../fonts/MartianMono-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+:root{--bone:#E9E6DC;--steel:#8B9296;--black:#0B0D0E;--pad:max(16px,env(safe-area-inset-left));--padr:max(16px,env(safe-area-inset-right));--top:max(16px,env(safe-area-inset-top));--bot:max(16px,env(safe-area-inset-bottom));--fg:var(--black);--bg:var(--bone)}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;position:fixed;inset:0;width:100%;background:var(--bone);color:var(--black);font:400 13px/1.4 "Martian Mono",ui-monospace,Menlo,monospace;-webkit-text-size-adjust:100%;overscroll-behavior:none;touch-action:none}
+body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html.lens,html.lens body{background:none}
+body.in{--fg:var(--bone);--bg:var(--black);background:var(--black)}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none;cursor:crosshair}
+.in #view{cursor:grab}
+h1,h2,#help{font-family:"Archivo Expanded","Arial Black",sans-serif;font-weight:900;line-height:.94;letter-spacing:-.02em}
+#hud{position:fixed;inset:0;pointer-events:none;color:var(--fg)}
+#hud h1{position:absolute;left:var(--pad);top:calc(var(--top) + 2px);font-size:40px}
+button,a.b{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;font:inherit;color:var(--fg);background:linear-gradient(135deg,var(--fg) 6.6px,transparent 7.2px) border-box,linear-gradient(315deg,var(--fg) 6.6px,transparent 7.2px) border-box,var(--bg);border:1px solid var(--fg);min-height:44px;min-width:44px;padding:0 14px;cursor:pointer;text-decoration:none;white-space:nowrap;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);touch-action:manipulation;transition:background .12s,color .12s}
+@media (hover:hover){button:hover:not(:disabled),a.b:hover{background-color:var(--fg);color:var(--bg)}}
+button:focus-visible,a.b:focus-visible{outline:2px solid var(--fg);outline-offset:-6px}
+button:disabled{opacity:.38;cursor:default}
+.main{background-color:var(--fg);color:var(--bg)}
+@media (hover:hover){.main:hover:not(:disabled){background-color:var(--bg);color:var(--fg)}}
+.main:focus-visible{outline-color:var(--bg)}
+html:not(.lens) body:not(.in) #view:focus-visible{outline:2px solid var(--fg);outline-offset:-5px}
+.row{position:absolute;display:flex;gap:8px}
+#tr{right:var(--padr);top:var(--top)}
+#bl{left:var(--pad);bottom:var(--bot)}
+#br{right:var(--padr);bottom:var(--bot)}
+#turn{touch-action:none;cursor:grab}
+#help{position:absolute;left:var(--pad);right:var(--padr);bottom:calc(var(--bot) + 68px);font-size:clamp(20px,2.6vw,36px);transition:opacity .5s}
+#help.gone{opacity:0}
+/* On real paper: the camera's picture lies under everything. */
+#paper{position:absolute;left:var(--pad);top:calc(var(--top) + 56px)}
+#hint{position:absolute;left:var(--pad);right:var(--padr);bottom:calc(var(--bot) + 68px);max-width:34ch;font-family:"Archivo Expanded","Arial Black",sans-serif;font-weight:900;font-size:clamp(20px,2.6vw,36px);line-height:1.02;letter-spacing:-.02em;color:var(--bone)}
+#hint small{display:block;margin-top:8px;font:400 12px/1.4 "Martian Mono",ui-monospace,Menlo,monospace;letter-spacing:0}
+.lens:not(.held) #cam{filter:brightness(.62)}
+.lens #help,.lens #hud h1,.lens #undo,.lens #clear,.lens #turn,.lens #link,.lens #island{display:none!important}
+.lens #paper{top:var(--top)}
+/* What a plate is, beside the plate. */
+#tags{position:fixed;inset:0;pointer-events:none;overflow:hidden;transition:opacity .25s}
+.tag{position:absolute;left:0;top:0;font-size:11px;line-height:1.35;white-space:nowrap;color:var(--black);background:var(--bone);padding:1px 4px;opacity:0;transition:opacity .3s}
+.tag.on{opacity:1}
+html:not(.lens) .tag{box-shadow:0 0 5px 4px var(--bone)}
+.tag b{font-weight:400;display:block}
+/* Walking */
+.in .draw,body:not(.in) .walk{display:none}
+#map{background:var(--bg);box-shadow:0 0 8px 6px var(--bg);position:absolute;left:var(--pad);top:var(--top)}
+#say{position:absolute;background:var(--bg);padding:3px 6px;margin-left:-6px;left:var(--pad);bottom:var(--bot);max-width:calc(100vw - 32px);transition:opacity .6s}
+#say.gone{opacity:0}
+.touch #say{bottom:auto;top:calc(var(--top) + 92px)}
+#pad{display:none}
+.touch.in #pad{display:block}
+#pad button{position:absolute;background-color:rgba(11,13,14,.86)}
+#strike{right:var(--padr);bottom:var(--bot);width:96px;height:96px;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+#pad #strike{background-color:var(--bone);color:var(--black)}
+#jump{right:calc(var(--padr) + 106px);bottom:var(--bot);width:72px;height:72px;padding:0}
+#dash{right:var(--padr);bottom:calc(var(--bot) + 106px);width:72px;height:72px;padding:0}
+#stick{position:absolute;width:112px;height:112px;margin:-56px 0 0 -56px;border:1px solid var(--steel);border-radius:50%;opacity:0}
+#stick.on{opacity:1}
+#knob{position:absolute;left:36px;top:36px;width:38px;height:38px;border-radius:50%;background:var(--bone)}
+#end{position:fixed;left:var(--pad);right:var(--padr);bottom:var(--bot);color:var(--bone);display:flex;flex-direction:column;gap:18px;pointer-events:none}
+#end h2{font-size:clamp(44px,9.4vw,150px)}
+#end .r{display:flex;gap:8px;flex-wrap:wrap}
+.over #pad,.over #say{display:none!important}
+#veil{position:fixed;inset:0;background:var(--black);opacity:0;pointer-events:none;transition:opacity .16s linear}
+#veil.on{opacity:1}
+#fail{position:fixed;left:var(--pad);right:var(--padr);top:45%;max-width:46ch}
+#live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.nr{display:none}
+@media (max-width:640px){button,a.b{padding:0 11px;font-size:12px}.wd{display:none}.nr{display:inline}.row{gap:6px}#hud h1{font-size:34px;top:calc(var(--top) + 5px)}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<canvas id="view" tabindex="0" role="img" aria-label="A blank sheet of paper. Draw a closed shape and it becomes a ringing steel plate."></canvas>
+<div id="tags" aria-hidden="true"></div>
+<main id="hud">
+  <h1 class="draw">09</h1>
+  <canvas id="map" class="walk" role="img" aria-label="Plates rung: 0"></canvas>
+  <div id="tr" class="row"><a class="b draw" id="island" href="../" aria-label="Back to the island"><span class="wd">Back to the island</span><span class="nr">Island</span></a><button id="link" class="draw" type="button" disabled>Copy link</button><button id="out" class="walk" type="button">Back to the page</button><button id="sound" type="button" aria-pressed="true">Sound<span class="wd">&nbsp;on</span></button></div>
+  <button id="paper" class="draw" type="button" hidden>Use camera</button>
+  <p id="hint" class="draw" hidden></p>
+  <p id="help" class="draw">Draw a shape. Close the line.</p>
+  <div id="bl" class="row draw"><button id="undo" type="button" disabled>Undo</button><button id="clear" type="button" disabled>Clear</button><button id="turn" type="button" disabled aria-label="Turn. Drag to see the drawing from the side">Turn</button></div>
+  <div id="br" class="row draw"><button id="walk" class="main" type="button" disabled>Walk in</button></div>
+  <p id="say" class="walk gone"></p>
+  <div id="pad"><div id="stick" aria-hidden="true"><div id="knob"></div></div><button id="dash" type="button">Dash</button><button id="jump" type="button">Jump</button><button id="strike" type="button">Strike</button></div>
+</main>
+<section id="end" aria-labelledby="eh" hidden><h2 id="eh">09 complete</h2><div class="r"><button id="link2" class="main" type="button">Copy link</button><button id="stay" type="button">Keep walking</button></div></section>
+<div id="veil"></div>
+<p id="fail" role="alert" hidden></p>
+<p id="live" aria-live="polite"></p>
+<noscript><p style="position:fixed;top:45%;left:20px;right:20px">Page 09 is drawn live and needs JavaScript turned on.</p></noscript>
+<script>
+addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') { var f = document.getElementById('fail'); f.textContent = 'Page 09 did not arrive. Check your connection, then reload this page.'; f.hidden = false; document.getElementById('help').hidden = true; } }, true);
+</script>
+<script src="../lib/three.min.js"></script>
+<script src="../js/page09.js"></script>
+</body>
+</html>
