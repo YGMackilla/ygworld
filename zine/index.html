@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YG WORLD — Issue 01 · Flip through the zine</title>
+<meta name="description" content="Flip through YG WORLD Issue 01, the print zine you can step inside. Every page, plus the unfolded poster and page 09.">
+<style>
+  :root{ --bg:#060913; --ink:#f2ead8; --teal:#19d3c5; --acid:#B6FF00; --line:#26314d; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; min-height:100vh; display:flex; flex-direction:column; align-items:center; }
+  header{ text-align:center; padding:26px 16px 4px; }
+  header .kicker{ color:var(--teal); letter-spacing:.35em; font-size:11px; text-transform:uppercase; }
+  header h1{ margin:6px 0 2px; font-size:clamp(26px,6vw,44px); letter-spacing:.04em; }
+  header p{ margin:0; opacity:.75; font-size:13px; }
+  .stage{ flex:1; width:100%; display:flex; align-items:center; justify-content:center; padding:18px 12px 6px; perspective:1600px; }
+  .sheet{ position:relative; transform-style:preserve-3d; transition:transform .55s cubic-bezier(.2,.7,.3,1); max-width:min(92vw,560px); }
+  .sheet.wide{ max-width:min(94vw,860px); }
+  .sheet.flip-next{ transform:rotateY(-14deg) translateX(-2%); }
+  .sheet.flip-prev{ transform:rotateY(14deg) translateX(2%); }
+  .sheet img{ display:block; width:100%; height:auto; max-height:74vh; object-fit:contain; border:1px solid var(--line); border-radius:6px; background:#0b0f1e; box-shadow:0 24px 60px rgba(0,0,0,.55); }
+  .sheet .tag{ position:absolute; left:10px; bottom:10px; background:rgba(6,9,19,.82); color:var(--ink); border:1px solid var(--line); padding:4px 10px; font-size:11px; letter-spacing:.18em; text-transform:uppercase; border-radius:3px; }
+  .sheet .tag b{ color:var(--acid); font-weight:700; }
+  nav{ display:flex; align-items:center; gap:14px; padding:10px 12px 4px; }
+  nav button{ background:#0b0f1e; color:var(--ink); border:1px solid var(--line); font:inherit; font-size:13px; letter-spacing:.12em; padding:10px 18px; border-radius:4px; cursor:pointer; text-transform:uppercase; }
+  nav button:hover{ border-color:var(--teal); color:var(--teal); }
+  nav button:disabled{ opacity:.35; cursor:default; }
+  nav button:disabled:hover{ border-color:var(--line); color:var(--ink); }
+  #count{ font-size:12px; letter-spacing:.2em; opacity:.8; min-width:74px; text-align:center; }
+  .hint{ font-size:11px; opacity:.55; letter-spacing:.14em; padding-bottom:8px; text-transform:uppercase; }
+  footer{ padding:6px 16px 26px; text-align:center; font-size:12.5px; line-height:2; }
+  footer a{ color:var(--teal); text-decoration:none; border-bottom:1px solid var(--teal); }
+  footer a:hover{ color:var(--acid); border-color:var(--acid); }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">YG World · Issue 01</div>
+  <h1>FLIP THROUGH THE ZINE</h1>
+  <p>The print zine you can step inside — every page, the unfolded poster, and page 09.</p>
+</header>
+
+<div class="stage">
+  <div class="sheet" id="sheet">
+    <img id="page" src="cover.webp" alt="YG WORLD Issue 01 cover">
+    <span class="tag" id="tag"><b>Cover</b></span>
+  </div>
+</div>
+
+<nav>
+  <button id="prev" type="button">&#9664; Prev</button>
+  <span id="count">1 / 9</span>
+  <button id="next" type="button">Next &#9654;</button>
+</nav>
+<div class="hint">Tap the page, use the arrows, or swipe</div>
+
+<footer>
+  <a href="../">Enter the world</a> &nbsp;·&nbsp;
+  <a href="../print/yg-world-issue-01-letter.pdf">Print it — Letter PDF</a> &nbsp;·&nbsp;
+  <a href="../print/yg-world-issue-01-a4.pdf">A4 PDF</a> &nbsp;·&nbsp;
+  <a href="../09/">Page 09 — draw your own</a>
+</footer>
+
+<script>
+  var pages = [
+    { src:'cover.webp',  label:'Cover',                        wide:false },
+    { src:'index.webp',  label:'Index — all 8 worlds',         wide:true  },
+    { src:'p01.webp',    label:'01 · Kindred Realms Quest',    wide:false },
+    { src:'p02.webp',    label:'02 · Bloom: Rhythm of the Wild', wide:false },
+    { src:'p03.webp',    label:'03 · The Last Lantern of Frostmere', wide:false },
+    { src:'p04.webp',    label:'04 · Hexcat Hollow: Tower Defense', wide:false },
+    { src:'p08.webp',    label:'08 · Scan to enter the world', wide:false },
+    { src:'poster.webp', label:'Unfolded — the world poster',  wide:true  },
+    { src:'p09.webp',    label:'09 · Yours — the draw-on page', wide:false }
+  ];
+  var i = 0;
+  var sheet = document.getElementById('sheet'),
+      img = document.getElementById('page'),
+      tag = document.getElementById('tag'),
+      count = document.getElementById('count'),
+      prev = document.getElementById('prev'),
+      next = document.getElementById('next');
+  pages.forEach(function(p){ var pre = new Image(); pre.src = p.src; });
+  function show(n, dir){
+    i = Math.max(0, Math.min(pages.length - 1, n));
+    sheet.classList.add(dir === 'prev' ? 'flip-prev' : 'flip-next');
+    setTimeout(function(){
+      img.src = pages[i].src;
+      img.alt = 'YG WORLD Issue 01 — ' + pages[i].label;
+      tag.innerHTML = '<b>' + pages[i].label + '</b>';
+      sheet.classList.toggle('wide', pages[i].wide);
+      count.textContent = (i + 1) + ' / ' + pages.length;
+      prev.disabled = i === 0;
+      next.disabled = i === pages.length - 1;
+      sheet.classList.remove('flip-next','flip-prev');
+    }, 180);
+  }
+  prev.addEventListener('click', function(){ show(i - 1, 'prev'); });
+  next.addEventListener('click', function(){ show(i + 1, 'next'); });
+  sheet.addEventListener('click', function(e){
+    var r = sheet.getBoundingClientRect();
+    if (e.clientX - r.left < r.width / 2) show(i - 1, 'prev'); else show(i + 1, 'next');
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft') show(i - 1, 'prev');
+    if (e.key === 'ArrowRight') show(i + 1, 'next');
+  });
+  var tx = null;
+  sheet.addEventListener('touchstart', function(e){ tx = e.touches[0].clientX; }, {passive:true});
+  sheet.addEventListener('touchend', function(e){
+    if (tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx;
+    if (dx < -40) show(i + 1, 'next'); else if (dx > 40) show(i - 1, 'prev');
+    tx = null;
+  }, {passive:true});
+  prev.disabled = true;
+</script>
+</body>
+</html>
